@@ -78,4 +78,5 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(Number(process.env.DRIFTFEED_PORT || 4746), '127.0.0.1');
+server.listen(Number(process.env.PORT || process.env.DRIFTFEED_PORT || 4746), '0.0.0.0');
+
