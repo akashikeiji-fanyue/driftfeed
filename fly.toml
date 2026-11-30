@@ -1,20 +1,26 @@
-app = "driftfeed-bambimio"
-primary_region = "nrt"
+# fly.toml app configuration file generated for driftfeed-bambimio on 2026-11-30T03:23:12Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
 
+app = 'driftfeed-bambimio'
+primary_region = 'nrt'
+
+[build]
 [env]
-  PORT = "8080"
-  DRIFTFEED_DATA_DIR = "/data"
+  DRIFTFEED_DATA_DIR = '/data'
+  PORT = '8080'
 
-[mounts]
-  source = "data"
-  destination = "/data"
+[[mounts]]
+  source = 'data'
+  destination = '/data'
 
 [http_service]
   internal_port = 8080
   force_https = true
-  auto_stop_machines = "stop"
+  auto_stop_machines = 'stop'
   auto_start_machines = true
   min_machines_running = 0
 
 [[vm]]
-  memory = "256mb"
+  memory = '256mb'
